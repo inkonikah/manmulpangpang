@@ -389,7 +389,7 @@ function filter(){
   const typed = qEl.value.trim().toLowerCase();
   const q = typed.replace(/^#/, "");
   /* 숫자(4 / #4 / 4호)만 입력하면 해당 회차 하나만, 그 외에는 상품명·배지에서 찾습니다 */
-  const numMatch = q.match(/^(\d{1,2})\s*(호)?$/);
+  const numMatch = q.match(/^([0-9]{1,2})[ ]?(호)?$/);
   let shown = 0;
 
   cards.forEach(card => {
