@@ -157,7 +157,7 @@
   .thumb img{width:100%;height:100%;object-fit:contain;display:block}
 
   .info{flex:1;min-width:0}
-  .line1{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+  .line1{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:3px}
   .num{
     flex:none;
     min-width:26px;height:22px;padding:0 7px;
@@ -256,7 +256,7 @@
     <div class="searchbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
       <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-             placeholder="번호(예: 4) 또는 상품명 검색" aria-label="번호 또는 상품명으로 상품 검색">
+             placeholder="번호(예: 5) 또는 상품명 검색" aria-label="번호 또는 상품명으로 상품 검색">
       <button id="clear" type="button" aria-label="검색어 지우기">✕</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="번호로 빠르게 찾기"></div>
@@ -267,7 +267,7 @@
     <div class="list" id="list"></div>
     <div class="empty" id="empty" hidden>
       <strong>검색 결과가 없어요</strong>
-      번호(1~4)나 상품명 일부로 다시 검색해 보세요.
+      번호(1~5)나 상품명 일부로 다시 검색해 보세요.
     </div>
   </main>
 
@@ -281,19 +281,28 @@
 
 <script>
 /* ────────────────────────────────────────────────────────────────
-   상품 추가 방법 (5호, 6호…)
+   상품 추가 방법 (6호, 7호…)
    아래 PRODUCTS 맨 앞에 항목 하나를 복사해 넣으면 끝입니다.
-   n: 회차 번호 / name: 상품명 / price: 표시 가격 / tag: 배지(선택)
+   n: 회차 번호 / name: 상품명 / price: 표시 가격
+   tags: 배지 목록 [{ t: 문구, c: "" | "gold" | "blue" }] (없으면 [])
    buy: 쿠팡 파트너스 링크 / shorts: 쇼츠 주소 / img: img 폴더 이미지
    ──────────────────────────────────────────────────────────────── */
 const PRODUCTS = [
   {
+    n: 5,
+    name: "자일렉 가정용 라면조리기 (ZL-262CH)",
+    price: "167,500",
+    tags: [{ t: "로켓배송" }, { t: "32% 할인", c: "gold" }],
+    isNew: true,
+    buy: "https://link.coupang.com/a/jngNqC6m6u",
+    shorts: "https://www.youtube.com/shorts/ffVRnAU9FAc",
+    img: "img/p5.webp"
+  },
+  {
     n: 4,
     name: "설가드 자동차 스노우체인 케이블타이형 40개",
     price: "13,580",
-    tag: "로켓배송",
-    tagClass: "",
-    isNew: true,
+    tags: [{ t: "로켓배송" }],
     buy: "https://link.coupang.com/a/jncahyeMma",
     shorts: "https://www.youtube.com/shorts/JS-dIODb0Xo",
     img: "img/p4.webp"
@@ -302,8 +311,7 @@ const PRODUCTS = [
     n: 3,
     name: "피제닉 접이식 원터치 크리스마스 트리 풀세트 (레드)",
     price: "120,190",
-    tag: "로켓배송 1위",
-    tagClass: "gold",
+    tags: [{ t: "로켓배송 1위", c: "gold" }],
     buy: "https://link.coupang.com/a/jm5Z0H3SQm",
     shorts: "https://www.youtube.com/shorts/DoaDsqjp3Yw",
     img: "img/p3.webp"
@@ -312,8 +320,7 @@ const PRODUCTS = [
     n: 2,
     name: "신일 팬히터 1200 (SFH-1200SV)",
     price: "486,500",
-    tag: "로켓배송",
-    tagClass: "",
+    tags: [{ t: "로켓배송" }],
     buy: "https://link.coupang.com/a/jmYdm71XCS",
     shorts: "https://www.youtube.com/shorts/FC6_RcfjY4w",
     img: "img/p2.webp"
@@ -322,8 +329,7 @@ const PRODUCTS = [
     n: 1,
     name: "한경희생활과학 가열식 스팀 가습기 4L",
     price: "94,080",
-    tag: "국내 브랜드",
-    tagClass: "blue",
+    tags: [{ t: "국내 브랜드", c: "blue" }],
     buy: "https://link.coupang.com/a/jmWetrS9pA",
     shorts: "https://www.youtube.com/shorts/m2r0Id9-mDc",
     img: "img/p1.webp"
@@ -354,13 +360,13 @@ function esc(s){
 /* 카드 렌더링 */
 listEl.innerHTML = PRODUCTS.map(p => `
   <article class="card" data-n="${p.n}"
-    data-key="${esc([p.name, p.tag || ""].join(" ")).toLowerCase()}">
+    data-key="${esc(p.name + " " + (p.tags || []).map(t => t.t).join(" ")).toLowerCase()}">
     <div class="card__top">
       <div class="thumb"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="160" height="160" loading="lazy" decoding="async"></div>
       <div class="info">
         <div class="line1">
           <span class="num">#${p.n}</span>
-          ${p.tag ? `<span class="tag ${p.tagClass || ""}">${esc(p.tag)}</span>` : ""}
+          ${(p.tags || []).map(t => `<span class="tag ${t.c || ""}">${esc(t.t)}</span>`).join("")}
           ${p.isNew ? `<span class="new">NEW</span>` : ""}
         </div>
         <h2 class="name">${esc(p.name)}</h2>
