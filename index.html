@@ -342,7 +342,7 @@ function esc(s){
 /* 카드 렌더링 */
 listEl.innerHTML = PRODUCTS.map(p => `
   <article class="card" data-n="${p.n}"
-    data-key="${esc([p.n, p.name, p.tag, p.price].join(" ")).toLowerCase()}">
+    data-key="${esc([p.name, p.tag || ""].join(" ")).toLowerCase()}">
     <div class="card__top">
       <div class="thumb"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="160" height="160" loading="lazy" decoding="async"></div>
       <div class="info">
@@ -377,27 +377,29 @@ function setChip(value){
 }
 
 function filter(){
-  const raw = qEl.value.trim().toLowerCase();
-  const q = raw.replace(/^#/, "");
+  const typed = qEl.value.trim().toLowerCase();
+  const q = typed.replace(/^#/, "");
+  /* 숫자(4 / #4 / 4호)만 입력하면 해당 회차 하나만, 그 외에는 상품명·배지에서 찾습니다 */
+  const numMatch = q.match(/^(\d{1,2})\s*(호)?$/);
   let shown = 0;
 
   cards.forEach(card => {
-    const name = card.querySelector(".name").textContent.toLowerCase();
     const hit = !q
-      || String(card.dataset.n) === q
-      || name.includes(q)
-      || card.dataset.key.includes(q);
+      ? true
+      : numMatch
+        ? String(card.dataset.n) === numMatch[1]
+        : card.dataset.key.includes(q);
     card.hidden = !hit;
     if (hit) shown++;
   });
 
   emptyEl.hidden = shown !== 0;
   countEl.textContent = q
-    ? `'${raw}' 검색 결과 ${shown}개`
+    ? `'${typed}' 검색 결과 ${shown}개`
     : `전체 ${shown}개 상품 · 최신 ${PRODUCTS[0].n}호부터`;
 
-  clearEl.classList.toggle("on", raw.length > 0);
-  const matchedChip = chips.find(c => c.dataset.v === (raw.replace(/^#/, "") || "전체"));
+  clearEl.classList.toggle("on", typed.length > 0);
+  const matchedChip = chips.find(c => c.dataset.v === (numMatch ? numMatch[1] : "전체"));
   setChip(matchedChip ? matchedChip.dataset.v : "");
 }
 
