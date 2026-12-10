@@ -2,9 +2,9 @@
 
 만물팡팡 유튜브 쇼츠에 소개된 상품을 한곳에 모은 모바일 링크 페이지입니다.
 
-- **주소**: https://inkonikah.github.io/dwave-designer/
-- **저장소**: `inkonikah/dwave-designer` 의 **`gh-pages` 브랜치** (이 폴더가 그 체크아웃입니다)
-- `main` 브랜치에 있는 Dwave Material Calculator 와는 별개이며, `gh-pages` 브랜치에만 이 페이지가 있습니다.
+- **주소**: https://inkonikah.github.io/manmulpangpang/
+- **저장소**: `inkonikah/manmulpangpang` 의 **`main` 브랜치** (이 폴더가 그 체크아웃입니다)
+- 만물팡팡 링크 페이지 전용 저장소입니다. (2026-12-11에 `inkonikah/dwave-designer` 의 임시 `gh-pages` 브랜치에서 이전)
 
 ## 파일
 
