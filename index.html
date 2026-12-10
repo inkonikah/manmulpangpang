@@ -45,7 +45,7 @@
   .notice{
     position:sticky;top:0;z-index:50;
     margin:0;
-    display:flex;align-items:center;justify-content:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
     padding:6px 13px;
     background:rgba(255,255,255,.94);
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
@@ -53,7 +53,8 @@
     font-size:10px;line-height:1.5;color:#6b635c;
     text-align:center;
   }
-  .notice b{color:var(--coral-deep);font-weight:700}
+  .notice b{color:var(--coral-deep);font-weight:700;white-space:nowrap}
+  .notice span{display:block}
 
   /* 헤더 */
   .hero{
@@ -231,6 +232,8 @@
   @media (min-width:600px){
     body{background:#f6efe9}
     .wrap{background:var(--cream);min-height:100vh;box-shadow:0 0 40px rgba(150,100,70,.08)}
+    .notice{flex-direction:row;gap:5px}
+    .notice span{display:inline}
     .hero h1{font-size:29px}
     .list{gap:14px}
     .thumb{width:104px;height:104px}
@@ -242,7 +245,7 @@
 <body>
 <div class="wrap">
 
-  <p class="notice">이 페이지의 상품 링크는 <b>쿠팡 파트너스</b> 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p class="notice"><span>이 페이지의 상품 링크는 <b>쿠팡 파트너스</b> 활동의 일환으로,</span><span>이에 따른 일정액의 수수료를 제공받습니다.</span></p>
 
   <header class="hero">
     <h1>🎁 만물팡팡 추천템 모음</h1>
