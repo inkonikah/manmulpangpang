@@ -21,6 +21,7 @@
 | 번호 | 상품 | 가격 | 쿠팡 링크 |
 |---|---|---|---|
 | #11 | 나비엔 숙면 DC 카본매트 EME520-QP (퀸) (44% 할인) | 275,080원 | `https://link.coupang.com/a/jo8RCzvroW` |
+| #10 | 카밀 핸드 앤 네일 크림 클래식, 100ml, 2개 (60% 할인) | 5,660원 | `https://link.coupang.com/a/jonx90r0yi` |
 | #9 | 락앤락 메트로 머그 텀블러 올드타운아이보리 600ml (41% 할인) | 20,360원 | `https://link.coupang.com/a/jnRsq4jVHo` |
 | #8 | 하루온 군인핫팩 포켓용 대용량 핫팩 160g, 30개 (35% 할인) | 12,660원 | `https://link.coupang.com/a/jnKO2gI8gm` |
 | #7 | 마른파이브 남성용 히트터치 기모 발열내의 세트 (38% 할인) | 15,890원 | `https://link.coupang.com/a/jnIH7e6qZw` |
@@ -30,8 +31,6 @@
 | #3 | 피제닉 접이식 원터치 크리스마스 트리 풀세트 (레드) | 120,190원 | `https://link.coupang.com/a/jm5Z0H3SQm` |
 | #2 | 신일 팬히터 1200 (SFH-1200SV) | 486,500원 | `https://link.coupang.com/a/jmYdm71XCS` |
 | #1 | 한경희생활과학 가열식 스팀 가습기 4L | 94,080원 | `https://link.coupang.com/a/jmWetrS9pA` |
-
-※ #10(카밀 핸드크림, 유튜브 공개)은 아직 이 페이지에 카드가 없습니다. 다음 작업 때 함께 추가하면 됩니다.
 
 ## 새 회차(12호, 13호…) 추가하는 법
 
