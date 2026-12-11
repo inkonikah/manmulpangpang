@@ -267,7 +267,7 @@
     <div class="list" id="list"></div>
     <div class="empty" id="empty" hidden>
       <strong>검색 결과가 없어요</strong>
-      번호(1~6)나 상품명 일부로 다시 검색해 보세요.
+      번호(1~8)나 상품명 일부로 다시 검색해 보세요.
     </div>
   </main>
 
@@ -287,13 +287,13 @@
    tags: 배지 목록 [{ t: 문구, c: "" | "gold" | "blue" }] (없으면 [])
    buy: 쿠팡 파트너스 링크 / shorts: 쇼츠 주소 / img: img 폴더 이미지
    ──────────────────────────────────────────────────────────────── */
-const PRODUCTS = [
+const PRODUCTS = [ { n: 8, name: "하루온 군인핫팩 포켓용 대용량 핫팩 160g, 30개", price: "12,660", tags: [{ t: "로켓배송" }, { t: "35% 할인", c: "gold" }], isNew: true, buy: "https://link.coupang.com/a/jnKO2gI8gm", shorts: "https://www.youtube.com/shorts/FAKtDYJuvuQ", img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/141596891207253-e010e829-ed6e-45f5-8d31-5f2312a1a68e.jpg" }, { n: 7, name: "마른파이브 남성용 히트터치 기모 발열내의 세트", price: "15,890", tags: [{ t: "로켓배송" }, { t: "38% 할인", c: "gold" }], buy: "https://link.coupang.com/a/jnIH7e6qZw", shorts: "https://www.youtube.com/shorts/cusOdC1RFa0", img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/87316854444400-73740942-c8b4-4d16-8aa5-0d8ba223e9cd.jpg" },
   {
     n: 6,
     name: "코카콜라 오리지널 300ml × 24캔",
     price: "18,360",
     tags: [{ t: "로켓배송" }, { t: "29% 할인", c: "gold" }],
-    isNew: true,
+  
     buy: "https://link.coupang.com/a/jnz72nGQmG",
     shorts: "https://www.youtube.com/shorts/Ian69fI3TDA",
     img: "img/p6.webp"
