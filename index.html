@@ -256,7 +256,7 @@
     <div class="searchbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
       <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-             placeholder="번호(예: 6) 또는 상품명 검색" aria-label="번호 또는 상품명으로 상품 검색">
+             placeholder="번호(예: 11) 또는 상품명 검색" aria-label="번호 또는 상품명으로 상품 검색">
       <button id="clear" type="button" aria-label="검색어 지우기">✕</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="번호로 빠르게 찾기"></div>
@@ -267,7 +267,7 @@
     <div class="list" id="list"></div>
     <div class="empty" id="empty" hidden>
       <strong>검색 결과가 없어요</strong>
-      번호(1~9)나 상품명 일부로 다시 검색해 보세요.
+      번호(1~11)나 상품명 일부로 다시 검색해 보세요.
     </div>
   </main>
 
@@ -281,13 +281,24 @@
 
 <script>
 /* ────────────────────────────────────────────────────────────────
-   상품 추가 방법 (6호, 7호…)
+   상품 추가 방법 (11호, 12호…)
    아래 PRODUCTS 맨 앞에 항목 하나를 복사해 넣으면 끝입니다.
    n: 회차 번호 / name: 상품명 / price: 표시 가격
    tags: 배지 목록 [{ t: 문구, c: "" | "gold" | "blue" }] (없으면 [])
    buy: 쿠팡 파트너스 링크 / shorts: 쇼츠 주소 / img: img 폴더 이미지
    ──────────────────────────────────────────────────────────────── */
-const PRODUCTS = [ { n: 9, name: "락앤락 메트로 머그 텀블러 올드타운아이보리 600ml", price: "20,360", tags: [{ t: "로켓배송" }, { t: "41% 할인", c: "gold" }], isNew: true, buy: "https://link.coupang.com/a/jnRsq4jVHo", shorts: "https://www.youtube.com/shorts/f834uTtr8VM", img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/177223763839530-4f30f9b3-f15e-4f52-88f6-c39fb1963cca.jpg" }, { n: 8, name: "하루온 군인핫팩 포켓용 대용량 핫팩 160g, 30개", price: "12,660", tags: [{ t: "로켓배송" }, { t: "35% 할인", c: "gold" }], buy: "https://link.coupang.com/a/jnKO2gI8gm", shorts: "https://www.youtube.com/shorts/FAKtDYJuvuQ", img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/141596891207253-e010e829-ed6e-45f5-8d31-5f2312a1a68e.jpg" }, { n: 7, name: "마른파이브 남성용 히트터치 기모 발열내의 세트", price: "15,890", tags: [{ t: "로켓배송" }, { t: "38% 할인", c: "gold" }], buy: "https://link.coupang.com/a/jnIH7e6qZw", shorts: "https://www.youtube.com/shorts/cusOdC1RFa0", img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/87316854444400-73740942-c8b4-4d16-8aa5-0d8ba223e9cd.jpg" },
+const PRODUCTS = [
+  {
+    n: 11,
+    name: "나비엔 숙면 DC 카본매트 EME520-QP (퀸)",
+    price: "275,080",
+    tags: [{ t: "로켓배송" }, { t: "44% 할인", c: "gold" }],
+    isNew: true,
+    buy: "https://link.coupang.com/a/jo8RCzvroW",
+    shorts: "https://www.youtube.com/shorts/k622Nhpk8bk",
+    img: "img/p11.webp"
+  },
+  { n: 9, name: "락앤락 메트로 머그 텀블러 올드타운아이보리 600ml", price: "20,360", tags: [{ t: "로켓배송" }, { t: "41% 할인", c: "gold" }], buy: "https://link.coupang.com/a/jnRsq4jVHo", shorts: "https://www.youtube.com/shorts/f834uTtr8VM", img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/177223763839530-4f30f9b3-f15e-4f52-88f6-c39fb1963cca.jpg" }, { n: 8, name: "하루온 군인핫팩 포켓용 대용량 핫팩 160g, 30개", price: "12,660", tags: [{ t: "로켓배송" }, { t: "35% 할인", c: "gold" }], buy: "https://link.coupang.com/a/jnKO2gI8gm", shorts: "https://www.youtube.com/shorts/FAKtDYJuvuQ", img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/141596891207253-e010e829-ed6e-45f5-8d31-5f2312a1a68e.jpg" }, { n: 7, name: "마른파이브 남성용 히트터치 기모 발열내의 세트", price: "15,890", tags: [{ t: "로켓배송" }, { t: "38% 할인", c: "gold" }], buy: "https://link.coupang.com/a/jnIH7e6qZw", shorts: "https://www.youtube.com/shorts/cusOdC1RFa0", img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/87316854444400-73740942-c8b4-4d16-8aa5-0d8ba223e9cd.jpg" },
   {
     n: 6,
     name: "코카콜라 오리지널 300ml × 24캔",
